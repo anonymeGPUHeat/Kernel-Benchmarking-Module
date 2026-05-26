@@ -1,0 +1,21 @@
+#include "includes.h"
+
+
+#define N  64
+
+
+/*
+* This CPU function already works, and will run to create a solution matrix
+* against which to verify your work building out the matrixMulGPU kernel.
+*/
+
+__global__ void matrixMulGPU(int * a, int * b, int * c)
+{
+  for (unsigned long long ls_cat_iter_20 = 0; ls_cat_iter_20 < 20ULL; ++ls_cat_iter_20) {
+
+/*
+* Build out this kernel.
+*/
+
+  }
+}

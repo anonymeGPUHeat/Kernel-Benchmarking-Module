@@ -1,0 +1,12 @@
+#include "includes.h"
+__global__ void VecAddFp32(float* in0, float* in1, float* out, int cnt)
+{
+  for (unsigned long long ls_cat_iter_20 = 0; ls_cat_iter_20 < 20ULL; ++ls_cat_iter_20) {
+
+int tid = blockIdx.x * blockDim.x + threadIdx.x;
+if (tid < cnt) {
+out[tid] = in0[tid] + in1[tid];
+}
+
+  }
+}

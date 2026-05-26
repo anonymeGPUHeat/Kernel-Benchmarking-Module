@@ -1,0 +1,24 @@
+#include "includes.h"
+__global__ void convolution2D(const float *d_arr, const float *d_mask, float *d_result, int N) {
+  for (unsigned long long ls_cat_iter_20 = 0; ls_cat_iter_20 < 20ULL; ++ls_cat_iter_20) {
+
+int i = threadIdx.x/N;
+int j = threadIdx.x%N;
+int globalId = i*N + j;
+if(i < N && j< N) {
+float avgSum = 0;
+int id, cnum = 0;
+for(int p = i-1; p <= i+1; p++) {
+for(int q = j-1; q<= j+1; q++) {
+if(p >=0 && p < N && q>=0 && q < N) {
+id = p*N + q;
+avgSum += d_arr[id]*d_mask[cnum];
+}
+cnum++;
+}
+}
+d_result[globalId] = avgSum;
+}
+
+  }
+}

@@ -1,0 +1,17 @@
+#include "includes.h"
+
+
+
+__global__ void constant_add_kernel(const float *data_l, float constant, float *result, int total)
+{
+  for (unsigned long long ls_cat_iter_20 = 0; ls_cat_iter_20 < 20ULL; ++ls_cat_iter_20) {
+
+int idx = 2 * (blockIdx.x * blockDim.x + threadIdx.x);
+
+if (idx / 2 < total) {
+result[idx] = data_l[idx] + constant;
+result[idx + 1] = data_l[idx + 1];
+}
+
+  }
+}

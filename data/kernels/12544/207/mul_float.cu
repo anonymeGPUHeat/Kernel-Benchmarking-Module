@@ -1,0 +1,14 @@
+#include "includes.h"
+__global__ void mul_float(int n, float *a, float *b, float *sum)
+{
+  for (unsigned long long ls_cat_iter_20 = 0; ls_cat_iter_20 < 20ULL; ++ls_cat_iter_20) {
+
+int i = blockIdx.x * blockDim.x + threadIdx.x;
+if (i<n)
+{
+sum[i] = a[i] * b[i];
+}
+
+
+  }
+}
